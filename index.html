@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INFOTEC - Informática para Internet</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Inter, Space Grotesk e Fira Code (Fontes Tecnológicas) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS (CDN para estilos modernos) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração do Tailwind (Cyber Tech Theme) -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            tech: ['Space Grotesk', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              400: '#22d3ee',
+              500: '#06b6d4', /* Ciano Tecnológico */
+              600: '#0891b2',
+              900: '#164e63',
+            },
+            cyber: {
+              dark: '#050b14', /* Fundo super escuro tecnológico */
+              card: '#0a1120',
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 10px rgba(6, 182, 212, 0.4), 0 0 20px rgba(6, 182, 212, 0.2)',
+            'neon-hover': '0 0 15px rgba(6, 182, 212, 0.7), 0 0 30px rgba(6, 182, 212, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="shortcut icon" href="assets/infologo.svg" type="image/x-icon">
+
+  <style>
+    /* Estilos personalizados complementares */
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Scrollbar personalizada "Tech" */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    .dark ::-webkit-scrollbar-track { background: #02040a; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 0px; }
+    ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+    .dark ::-webkit-scrollbar-thumb { background: #1e293b; }
+    .dark ::-webkit-scrollbar-thumb:hover { background: #06b6d4; }
+
+    /* Fundo Quadriculado (Tech Grid) */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+    }
+    .dark .tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
+    }
+
+    /* Linha de Scan (Scanline effect) */
+    .scanline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 10px;
+      background: linear-gradient(to bottom, transparent, rgba(6, 182, 212, 0.4), transparent);
+      opacity: 0.5;
+      animation: scan 8s linear infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+    @keyframes scan {
+      0% { top: -10px; }
+      100% { top: 100%; }
+    }
+
+    /* Cursor Piscante de Terminal */
+    .cursor-blink { animation: blink 1s step-end infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Fallback para imagens não carregadas */
+    img { position: relative; }
+    img::after {
+      content: "\f03e  " attr(alt);
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      z-index: 2;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #e2e8f0; color: #64748b;
+      font-size: 14px; text-align: center; padding: 10px;
+    }
+    .dark img::after { background-color: #0f172a; color: #475569; }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-cyber-dark dark:text-gray-200 transition-colors duration-300">
+
+  <!-- Cabeçalho / Navbar -->
+  <header class="fixed w-full top-0 z-50 bg-white/90 dark:bg-cyber-dark/90 backdrop-blur-md border-b border-gray-200 dark:border-brand-500/30 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logo Tecnológica -->
+        <div class="flex-shrink-0 flex items-center">
+          <a href="#" class="flex items-center gap-3 group">
+            <img src="assets/infotec.svg" alt="Infotec Logo" class="h-10 w-auto transition-transform group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <span class="hidden md:block text-2xl font-tech font-bold text-gray-900 dark:text-white tracking-widest">
+              <span class="text-brand-500 font-mono">&#60;</span>INFOTEC<span class="text-brand-500 font-mono">/&#62;</span><span class="text-brand-500 font-mono cursor-blink">_</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex space-x-8 items-center font-mono text-sm uppercase tracking-widest">
+          <a href="#fetec" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 hover:drop-shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all">/FETEC</a>
+          <a href="#curso" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 hover:drop-shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all">/Curso</a>
+          <a href="#exposicoes" class="font-medium hover:text-brand-600 dark:hover:text-brand-400 hover:drop-shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all">/Exposições</a>
+          
+          <!-- Botão de Tema (Desktop) -->
+          <button id="theme-toggle-desktop" class="p-2 rounded-md border border-transparent dark:border-brand-500/50 hover:bg-gray-200 dark:hover:bg-brand-500/20 transition-all focus:outline-none" aria-label="Alternar tema">
+            <i class="fas fa-moon text-lg dark:hidden text-gray-700"></i>
+            <i class="fas fa-bolt text-lg hidden dark:block text-brand-400"></i>
+          </button>
+        </nav>
+
+        <!-- Menu Mobile Button -->
+        <div class="flex md:hidden items-center space-x-4">
+          <!-- Botão de Tema (Mobile) -->
+          <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors focus:outline-none">
+            <i class="fas fa-moon text-lg dark:hidden"></i>
+            <i class="fas fa-sun text-lg hidden dark:block text-yellow-400"></i>
+          </button>
+          
+          <button id="menu-toggle" class="text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 focus:outline-none">
+            <i class="fas fa-bars text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-cyber-dark border-b border-gray-200 dark:border-brand-500/30">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 font-mono text-sm">
+        <a href="#fetec" class="block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-brand-500/20 dark:hover:text-brand-400 transition-colors">> FETEC_</a>
+        <a href="#curso" class="block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-brand-500/20 dark:hover:text-brand-400 transition-colors">> Curso_</a>
+        <a href="#exposicoes" class="block px-3 py-2 rounded-md font-medium hover:bg-gray-100 dark:hover:bg-brand-500/20 dark:hover:text-brand-400 transition-colors">> Exposições_</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+    
+    <!-- Seção FETEC (Hero) -->
+    <section id="fetec" class="relative bg-gray-50 dark:bg-cyber-dark py-20 lg:py-32 overflow-hidden tech-grid border-b border-gray-200 dark:border-brand-500/20">
+      <div class="scanline hidden dark:block"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col items-center text-center">
+          <img src="assets/FETEC.svg" alt="logo fetec" class="h-24 md:h-32 mb-8 drop-shadow-[0_0_15px_rgba(6,182,212,0.6)]" onerror="this.style.display='none';">
+          
+          <h1 class="text-4xl md:text-5xl font-tech font-bold tracking-tight mb-6 text-gray-900 dark:text-white uppercase">
+            Bem-vindo à <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-cyan-400">FETEC 2025</span>
+          </h1>
+          
+          <!-- Bloco estilo Terminal -->
+          <div class="mt-4 max-w-3xl text-left bg-white/80 dark:bg-black/60 border border-gray-300 dark:border-brand-500/40 p-6 md:p-8 rounded-sm shadow-lg backdrop-blur-sm mb-10 relative group">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 to-cyan-300"></div>
+            <p class="text-base md:text-lg text-gray-700 dark:text-gray-300 leading-relaxed font-mono">
+              <span class="text-green-600 dark:text-brand-400 font-bold">~ $</span> A FETEC é um evento promovido pela Etec Darcy Pereira de Moraes (Itapetininga - SP) e conta com a participação de Professores e Alunos para exposição de projetos, experimentos e apresentações.<br><br>
+              <span class="text-green-600 dark:text-brand-400 font-bold">~ $</span> Este site foi desenvolvido pelos alunos do 1º, 2º e 3º ano do curso Ensino Médio integrado ao Técnico em <b class="text-brand-600 dark:text-brand-400">Informática para Internet</b>, de modo a proporcionar ao público uma "exposição virtual" dos Projetos e Jogos desenvolvidos no decorrer do ano.<span class="cursor-blink font-bold text-brand-500">_</span>
+            </p>
+          </div>
+          
+          <a href="saibaMais.html" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-base font-mono font-bold text-white bg-brand-600 border border-transparent dark:border-brand-400 hover:bg-brand-700 dark:hover:bg-brand-500 rounded-sm shadow-md dark:shadow-neon hover:shadow-lg dark:hover:shadow-neon-hover transition-all duration-300 group uppercase tracking-widest">
+            <i class="fas fa-terminal mr-3 opacity-70 group-hover:animate-pulse"></i>
+            [ INICIAR_SISTEMA ]
+          </a>
+        </div>
+      </div>
+      
+      <!-- Elementos decorativos de fundo -->
+      <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand-200 dark:bg-brand-500/10 blur-3xl opacity-50 pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-cyan-200 dark:bg-cyan-600/10 blur-3xl opacity-50 pointer-events-none"></div>
+    </section>
+
+    <!-- Seção Curso -->
+    <section id="curso" class="py-20 bg-white dark:bg-[#080f1a] transition-colors duration-300 relative border-b border-gray-200 dark:border-brand-500/20">
+      <div class="tech-grid absolute inset-0 opacity-40"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+          
+          <!-- Janela de Código -->
+          <div class="mb-12 lg:mb-0 bg-gray-100 dark:bg-[#0d1320] rounded-md border border-gray-300 dark:border-gray-700 overflow-hidden shadow-xl dark:shadow-[0_0_25px_rgba(6,182,212,0.1)]">
+            <!-- Barra superior da janela -->
+            <div class="bg-gray-200 dark:bg-gray-800 px-4 py-2 flex items-center gap-2 border-b border-gray-300 dark:border-gray-700">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+              <span class="ml-3 text-xs font-mono text-gray-500 dark:text-gray-400">~/etec/informatica-internet.js</span>
+            </div>
+            
+            <div class="p-6 md:p-8">
+              <h2 class="text-3xl font-tech font-bold text-gray-900 dark:text-white mb-6 flex items-center">
+                <i class="fas fa-code-branch text-brand-500 mr-3"></i> Informática para Internet
+              </h2>
+              <div class="font-mono text-sm md:text-base text-gray-700 dark:text-gray-300 space-y-4">
+                <p><span class="text-pink-600 dark:text-pink-400">const</span> <span class="text-blue-600 dark:text-blue-400">curso</span> = {</p>
+                <p class="pl-4"><span class="text-gray-500">descricao:</span> <span class="text-green-700 dark:text-green-400">"Prepara o aluno para o desenvolvimento de websites, aplicativos e-commerce e serviços relacionados."</span>,</p>
+                <p class="pl-4"><span class="text-gray-500">base:</span> <span class="text-green-700 dark:text-green-400">"Tecnologias de programação, banco de dados e dev web."</span>,</p>
+                <p class="pl-4"><span class="text-gray-500">status:</span> <span class="text-brand-600 dark:text-brand-400">"Vem ser Etec!"</span></p>
+                <p>};</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wrapper de vídeo responsivo (Monitor) -->
+          <div class="relative rounded-md overflow-hidden shadow-2xl dark:shadow-neon group border border-gray-300 dark:border-brand-500/50 bg-black w-full aspect-video">
+            <!-- Detalhe Cyber na borda superior -->
+            <div class="absolute top-0 left-0 w-full h-1 bg-brand-500 z-10"></div>
+            <iframe 
+                class="absolute top-0 left-0 w-full h-full opacity-80 hover:opacity-100 transition-opacity duration-300"
+                src="https://www.youtube.com/embed/DdQQlsltrQs" 
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                referrerpolicy="strict-origin-when-cross-origin" 
+                allowfullscreen>
+            </iframe>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Exposições -->
+    <section id="exposicoes" class="py-20 bg-gray-50 dark:bg-cyber-dark transition-colors duration-300 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="inline-block text-3xl md:text-4xl font-tech font-bold text-gray-900 dark:text-white mb-4 border-b-2 border-brand-500 pb-2 uppercase tracking-wide">
+            [ Projetos e Exposi&ccedil;&otilde;es ]
+          </h2>
+          <p class="text-lg font-mono text-gray-600 dark:text-brand-400/80 max-w-2xl mx-auto">
+            Carregando banco de dados de projetos_ <span class="cursor-blink">|</span>
+          </p>
+        </div>
+        
+        <!-- Grid de Projetos -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          
+          <!-- Item 1: Scratch -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <!-- Tech Corner Accents -->
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/scratch.jpg" alt="Scratch" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Scratch</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-sm">> Jogos diversos desenvolvidos no Scratch.</p>
+              <a href="https://tavernf.github.io/scratchFetec/?classId=c6af9f25-f24a-40c1-a965-c255e58e8c64&assignmentId=8038706a-d8e9-40b2-9cb1-9293a20190b9&submissionId=cee6d9f2-fc96-513a-1a38-16f6d33ec50d#redes" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+          <!-- Item 2: Qual é a Música -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/jogo2.png" alt="Qual &eacute; a M&uacute;sica?" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Qual &eacute; a M&uacute;sica?</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-sm">> Desafio interativo: identifique as m&uacute;sicas.</p>
+              <a href="https://jucdreis.github.io/disney-musicas" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+          <!-- Item 3: Hilo Cards -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/hilocards.png" alt="Hilo Cards" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Hilo Cards</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-xs">> Jogo estrat&eacute;gico com decks de 20 cartas. Efeitos, custos de energia e 40 pontos de vida iniciais.</p>
+              <a href="https://mlkhilo.github.io/hilo-cards/?fbclid=PAb21jcANKjh5leHRuA2FlbQIxMQABp8DnzI17LA4Y5rGiJSauopifNelmCSI-J9bEIezSnBdZ3Pnug-jXf_3ZiVDr_aem_lIrI5MazvrlS27ycsbkk_Q" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+          <!-- Item 4: Teste de Temperamento -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/Temperamentando.jpg" alt="Teste de Temperamento" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Teste Temperamento</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-sm">> Descubra o temperamento pessoal via respostas r&aacute;pidas.</p>
+              <a href="https://matzhen.github.io/Projeto-FETEC/?classId=15c5af82-c6ca-48ee-960f-2c20cecbab59&assignmentId=dd9af1f4-26f9-4c8d-9b86-26625dc99a76&submissionId=8b2b52d0-3d57-bcb6-9c7d-f60b9ded146a" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+          <!-- Item 5: Teste Vocacional -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/vocacional.jpg" alt="Teste Vocacional" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Teste Vocacional</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-sm">> Descubra sua &aacute;rea de atua&ccedil;&atilde;o ideal com base em suas prefer&ecirc;ncias.</p>
+              <a href="https://livcarsu.github.io/VocacaoPolar/" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+          <!-- Item 6: Robótica -->
+          <div class="bg-white dark:bg-cyber-card rounded-sm shadow-md overflow-hidden hover:-translate-y-2 dark:hover:shadow-neon transition-all duration-300 flex flex-col border border-gray-200 dark:border-brand-500/30 group relative">
+            <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-brand-500 z-20"></div>
+            <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-brand-500 z-20"></div>
+            
+            <div class="h-48 overflow-hidden relative border-b border-gray-200 dark:border-brand-500/30">
+              <div class="absolute inset-0 bg-brand-500/20 mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
+              <img src="./assets/robotica.jpg" alt="Rob&oacute;tica" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:grayscale-[30%]">
+            </div>
+            <div class="p-6 flex flex-col flex-grow bg-white dark:bg-cyber-card">
+              <h3 class="text-xl font-tech font-bold text-gray-900 dark:text-white mb-2 group-hover:text-brand-500 transition-colors uppercase">Rob&oacute;tica</h3>
+              <p class="text-gray-600 dark:text-gray-400 mb-6 flex-grow font-mono text-sm">> Projeto de rob&oacute;tica integrando programa&ccedil;&atilde;o e hardware.</p>
+              <a href="https://fetecdarcy.github.io/roboticadje" target="_blank" class="block w-full text-center px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-brand-400 font-mono text-sm border border-transparent dark:border-brand-500/40 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-500/20 dark:hover:text-cyan-300 transition-colors tracking-widest">
+                { EXECUTAR_APP }
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="bg-gray-900 dark:bg-[#02050a] text-white pt-12 pb-8 border-t-2 border-gray-800 dark:border-brand-500/40 relative overflow-hidden">
+    <!-- Efeito luminoso no topo do rodapé -->
+    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-30 dark:opacity-70"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-6">
+        
+        <!-- Logo e Copyright -->
+        <div class="flex items-center gap-4">
+          <img src="assets/infotec.svg" alt="logo Infotec" class="h-10 w-auto grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all drop-shadow-md" onerror="this.style.display='none';">
+          <div class="flex flex-col">
+            <span class="font-tech font-bold text-lg tracking-widest text-brand-400">< INFOTEC /></span>
+            <p class="text-gray-500 font-mono text-xs mt-1 uppercase">
+              SYS.COPYRIGHT &copy; 2025.
+            </p>
+          </div>
+        </div>
+
+        <!-- Redes Sociais -->
+        <div class="flex space-x-6">
+          <a href="https://www.facebook.com/etec.darcy.pereira.de.moraes.2025" target="_blank" class="text-gray-500 hover:text-brand-400 dark:hover:drop-shadow-[0_0_8px_rgba(6,182,212,0.8)] transition-all transform hover:scale-110" aria-label="Facebook">
+            <i class="fab fa-facebook-f text-xl"></i>
+          </a>
+          <a href="https://www.instagram.com/etecdarcypereira?igsh=MWdubDEwOGNnMWJpcw==" target="_blank" class="text-gray-500 hover:text-pink-500 dark:hover:drop-shadow-[0_0_8px_rgba(236,72,153,0.8)] transition-all transform hover:scale-110" aria-label="Instagram">
+            <i class="fab fa-instagram text-xl"></i>
+          </a>
+        </div>
+        
+      </div>
+      
+      <div class="text-center font-mono text-xs text-gray-600 border-t border-gray-800 dark:border-brand-500/20 pt-8 mt-4 flex items-center justify-center gap-3 uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse hidden dark:block"></span>
+        Etec Darcy Pereira de Moraes - Itapetininga / SP <span class="hidden dark:inline">| [ SISTEMA_ONLINE ]</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts Integrados -->
+  <script>
+    // --- Lógica do Menu Mobile ---
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = menuToggle.querySelector('i');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+      } else {
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-times');
+      }
+    });
+
+    // Fechar menu mobile ao clicar em um link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+      });
+    });
+
+    // --- Lógica do Dark Mode (Modo Escuro) ---
+    const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+    
+    // Função para checar e aplicar o tema inicial
+    function initializeTheme() {
+      if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    // Função para alternar o tema
+    function toggleTheme() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+      }
+    }
+
+    // Inicializa
+    initializeTheme();
+
+    // Eventos de clique para os dois botões (desktop e mobile)
+    themeToggleDesktop.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>

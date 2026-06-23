@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FETEC 2026 - Etec Darcy Pereira de Moraes</title>
+  
+  <!-- Font Awesome para Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Space Grotesk e Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração de Tema do Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+              cyan: '#06b6d4',
+            }
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 15px rgba(6, 182, 212, 0.35)',
+            'glow-brand': '0 0 20px rgba(99, 102, 241, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="shortcut icon" href="assets/infologo.svg" type="image/x-icon">
+
+  <style>
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Grid tecnológico de fundo */
+    .tech-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+    }
+    .dark .tech-grid {
+      background-image: 
+        linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+    }
+
+    /* Fallback para imagens quebradas */
+    img::after {
+      content: "\f03e  " attr(alt);
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      z-index: 2;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-color: #1e293b; color: #94a3b8;
+      font-size: 14px; text-align: center; border: 2px dashed #4f46e5;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-slate-950 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- Cabeçalho Principal (Glassmorphism) -->
+  <header class="fixed w-full top-0 z-50 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xl border-b border-gray-200/80 dark:border-slate-850/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logos -->
+        <div class="flex items-center gap-4">
+          <a href="#" class="flex items-center gap-3 group">
+            <img src="assets/FETEC.svg" alt="FETEC Logo" class="h-12 w-auto transition-transform group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <span class="hidden font-display font-bold text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-cyan dark:from-brand-500 dark:to-brand-cyan">FETEC 2026</span>
+          </a>
+        </div>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex space-x-8 items-center font-medium">
+          <a href="#sobre" class="text-sm text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-cyan transition-colors">Sobre</a>
+          <a href="#mapa" class="text-sm text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-cyan transition-colors">Mapa do Evento</a>
+          <a href="#cursos" class="text-sm text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-cyan transition-colors">Cursos e Stands</a>
+          <a href="#infotec" class="text-sm text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-cyan transition-colors">Exposição Virtual</a>
+          
+          <!-- Alternador de Tema -->
+          <button id="theme-toggle-desktop" class="p-2.5 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-100/50 dark:bg-slate-900/50 hover:border-brand-500 hover:shadow-glow-cyan transition-all" aria-label="Alternar Tema">
+            <i class="fas fa-moon text-base dark:hidden text-gray-700"></i>
+            <i class="fas fa-sun text-base hidden dark:block text-yellow-400"></i>
+          </button>
+        </nav>
+
+        <!-- Controles Mobile -->
+        <div class="flex md:hidden items-center space-x-3">
+          <button id="theme-toggle-mobile" class="p-2.5 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-100/50 dark:bg-slate-900/50">
+            <i class="fas fa-moon text-base dark:hidden text-gray-700"></i>
+            <i class="fas fa-sun text-base hidden dark:block text-yellow-400"></i>
+          </button>
+          <button id="menu-toggle" class="p-2.5 rounded-xl text-gray-600 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-cyan">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 dark:bg-slate-950/95 border-b border-gray-200 dark:border-slate-800 backdrop-blur-lg">
+      <div class="px-4 pt-4 pb-6 space-y-3 font-medium">
+        <a href="#sobre" class="block px-3 py-2 rounded-lg hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-cyan transition-all">Sobre</a>
+        <a href="#mapa" class="block px-3 py-2 rounded-lg hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-cyan transition-all">Mapa do Evento</a>
+        <a href="#cursos" class="block px-3 py-2 rounded-lg hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-cyan transition-all">Cursos e Stands</a>
+        <a href="#infotec" class="block px-3 py-2 rounded-lg hover:bg-brand-500/10 hover:text-brand-600 dark:hover:text-brand-cyan transition-all">Exposição Virtual</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 pt-20">
+
+    <!-- Seção Hero: Boas-vindas e Status do Evento -->
+    <section id="sobre" class="relative min-h-[90vh] flex items-center py-20 overflow-hidden tech-grid">
+      <!-- Luzes do Fundo -->
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full bg-brand-500/10 dark:bg-brand-500/5 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-brand-cyan/10 dark:bg-brand-cyan/5 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Lado Esquerdo: Identidade da FETEC -->
+          <div class="lg:col-span-7 flex flex-col items-start text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-600 dark:text-brand-cyan font-semibold text-xs tracking-wider mb-6">
+              <span class="w-2 h-2 rounded-full bg-brand-600 dark:bg-brand-cyan animate-pulse"></span>
+              ETEC DARCY PEREIRA DE MORAES
+            </div>
+
+            <div class="flex items-center gap-6 mb-6">
+              <img src="assets/FETEC.svg" alt="Logo FETEC" class="h-20 w-auto filter drop-shadow-lg" onerror="this.style.display='none';">
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-gray-900 dark:text-white leading-none">
+                FETEC <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-cyan dark:from-brand-500 dark:to-brand-cyan">2026</span>
+              </h1>
+            </div>
+
+            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8 max-w-2xl">
+              A **FETEC** é um evento promovido pela Etec Darcy Pereira de Moraes (Itapetininga - SP) e conta com a participação de Professores e Alunos para exposição de projetos inovadores, experimentos científicos de ponta e apresentações práticas. 
+              <br><br>
+              Com o slogan oficial <span class="font-bold text-brand-600 dark:text-brand-cyan">“Engrene nessa idea!”</span>, a feira reúne trabalhos de alto nível técnico que mostram o poder da ciência e da qualificação profissional no mercado.
+            </p>
+
+            <!-- Links e Botões de Ação -->
+            <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+              <a href="#mapa" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 rounded-xl shadow-lg hover:shadow-glow-brand transition-all duration-300">
+                <i class="fas fa-map-marked-alt mr-2.5"></i>
+                Ver Mapa da Feira
+              </a>
+              <a href="#infotec" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-gray-700 dark:text-white bg-white dark:bg-slate-900 hover:bg-gray-100 dark:hover:bg-slate-800 border border-gray-300 dark:border-slate-800 rounded-xl transition-all duration-300">
+                <i class="fas fa-laptop-code mr-2.5 text-brand-cyan"></i>
+                Acessar Exposições Virtuais
+              </a>
+            </div>
+          </div>
+
+          <!-- Lado Direito: Card Informativo e Datas -->
+          <div class="lg:col-span-5 w-full">
+            <div class="bg-white dark:bg-slate-900/80 backdrop-blur-md rounded-2xl border border-gray-200 dark:border-slate-800 p-8 shadow-2xl relative">
+              <div class="absolute -top-3 right-6 px-3 py-1 bg-brand-cyan text-slate-950 font-bold text-xs rounded-lg uppercase tracking-wider">
+                Presencial
+              </div>
+              
+              <h3 class="font-display font-bold text-2xl mb-6 text-gray-900 dark:text-white flex items-center gap-3">
+                <i class="fas fa-calendar-check text-brand-600 dark:text-brand-cyan"></i>
+                Informações do Evento
+              </h3>
+
+              <div class="space-y-6">
+                <div class="flex items-start gap-4">
+                  <div class="p-3 bg-brand-50 dark:bg-slate-800 rounded-xl text-brand-600 dark:text-brand-cyan">
+                    <i class="fas fa-calendar-day text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 dark:text-white">Datas do Evento</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">7 e 8 de Outubro de 2026</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="p-3 bg-brand-50 dark:bg-slate-800 rounded-xl text-brand-600 dark:text-brand-cyan">
+                    <i class="fas fa-map-marker-alt text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 dark:text-white">Localização</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Etec Darcy Pereira de Moraes</p>
+                    <p class="text-xs text-gray-400 dark:text-gray-500">Av. Moisés Nalesso, 2.888 – Chapadinha, Itapetininga/SP</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-4">
+                  <div class="p-3 bg-brand-50 dark:bg-slate-800 rounded-xl text-brand-600 dark:text-brand-cyan">
+                    <i class="fas fa-ticket-alt text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-gray-900 dark:text-white">Entrada</h4>
+                    <p class="text-sm text-emerald-600 dark:text-emerald-400 font-medium">Gratuita e aberta à comunidade</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Contador de Contatos Rápidos no Card -->
+              <div class="mt-8 pt-6 border-t border-gray-150 dark:border-slate-800 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400 font-medium">
+                <span>Realização: Centro Paula Souza</span>
+                <span class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                  Inscrições Abertas
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Mapa da FETEC: Área Interativa de Visualização e Downloads -->
+    <section id="mapa" class="py-24 bg-white dark:bg-slate-900 border-y border-gray-200 dark:border-slate-800 transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-900 dark:text-white mb-4">
+            Mapa de Stands e Localização
+          </h2>
+          <p class="text-lg text-gray-600 dark:text-gray-400">
+            Navegue pelos stands, salas sensitivas e laboratórios. Baixe a versão oficial de alta resolução para levar consigo durante a feira.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Lado Esquerdo: Visualização do Mapa -->
+          <div class="lg:col-span-7">
+            <div class="bg-gray-100 dark:bg-slate-950 p-4 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-xl group relative overflow-hidden">
+              <div class="aspect-w-4 aspect-h-3 rounded-xl overflow-hidden bg-slate-800 relative">
+                <!-- Imagem do Mapa -->
+                <img src="assets/mapa-fetec.png" alt="Mapa Oficial da FETEC" class="w-full h-full object-contain transition-transform duration-500 group-hover:scale-102" onerror="this.onerror=null; this.src='https://placehold.co/800x600/1e293b/06b6d4?text=Mapa+FETEC+2026';">
+              </div>
+            </div>
+          </div>
+
+          <!-- Lado Direito: Links de Download e Itinerário -->
+          <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
+            <div class="p-6 bg-gray-50 dark:bg-slate-950/50 rounded-2xl border border-gray-200 dark:border-slate-800">
+              <h3 class="font-display font-bold text-xl text-gray-900 dark:text-white mb-4 flex items-center gap-3">
+                <i class="fas fa-file-pdf text-red-500"></i>
+                Arquivos do Mapa
+              </h3>
+              <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                Disponibilizamos o mapa oficial tanto em PDF vetorizado de alta fidelidade quanto em imagem PNG para que você possa se localizar facilmente.
+              </p>
+
+              <div class="space-y-3">
+                <a href="assets/mapa-fetec.pdf" download="Mapa_FETEC_2026.pdf" class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-800 rounded-xl transition-all duration-200 group">
+                  <div class="flex items-center gap-3">
+                    <span class="p-2 bg-red-100 dark:bg-red-950/50 text-red-600 rounded-lg">
+                      <i class="fas fa-file-pdf"></i>
+                    </span>
+                    <span class="text-sm font-medium text-gray-900 dark:text-white">Baixar Mapa Oficial (PDF)</span>
+                  </div>
+                  <i class="fas fa-download text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-cyan transition-colors"></i>
+                </a>
+
+                <a href="assets/mapa-fetec.png" download="Mapa_FETEC_2026.png" class="flex items-center justify-between p-4 bg-white dark:bg-slate-900 hover:bg-brand-50 dark:hover:bg-slate-800 border border-gray-200 dark:border-slate-800 rounded-xl transition-all duration-200 group">
+                  <div class="flex items-center gap-3">
+                    <span class="p-2 bg-brand-500/10 text-brand-600 dark:text-brand-cyan rounded-lg">
+                      <i class="fas fa-file-image"></i>
+                    </span>
+                    <span class="text-sm font-medium text-gray-900 dark:text-white">Baixar Imagem do Mapa (PNG)</span>
+                  </div>
+                  <i class="fas fa-download text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-cyan transition-colors"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Dicas de Navegação -->
+            <div class="flex gap-4 p-5 rounded-2xl bg-brand-50 dark:bg-slate-950 border border-brand-100 dark:border-slate-800">
+              <span class="text-brand-600 dark:text-brand-cyan text-xl">
+                <i class="fas fa-circle-info"></i>
+              </span>
+              <div>
+                <h4 class="font-semibold text-gray-900 dark:text-white text-sm mb-1">Como nos visitar?</h4>
+                <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                  As escolas visitantes passarão por um itinerário que inclui: Show de Física, Dramatização Sensitiva, Laboratório de Informática (Jogos digitais), Laboratório de Enfermagem e as exposições de Arduino/Robótica nos stands principais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Stands e Cursos -->
+    <section id="cursos" class="py-24 bg-gray-50 dark:bg-slate-950 transition-all">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-3xl mx-auto mb-16">
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-900 dark:text-white mb-4">
+            Áreas de Exposição &amp; Stands
+          </h2>
+          <p class="text-lg text-gray-600 dark:text-gray-400">
+            A FETEC cobre os eixos tecnológicos de Gestão e Negócios, Ambiente e Saúde, Segurança, e Tecnologia da Informação. Descubra os destaques de cada área:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
+          <!-- Stand 1: Informática -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <span class="p-3 inline-block bg-brand-500/10 text-brand-600 dark:text-brand-cyan rounded-xl mb-6">
+              <i class="fas fa-code text-2xl"></i>
+            </span>
+            <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-3">Tecnologia da Informação</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              Apresentações de desenvolvimento de sites, aplicativos de e-commerce modernos, jogos no Scratch, robótica integrada e lógica de programação.
+            </p>
+            <div class="text-xs font-semibold text-brand-600 dark:text-brand-cyan uppercase tracking-wider">
+              Stands 01 a 06 (Infotech)
+            </div>
+          </div>
+
+          <!-- Stand 2: Enfermagem -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <span class="p-3 inline-block bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl mb-6">
+              <i class="fas fa-heart-pulse text-2xl"></i>
+            </span>
+            <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-3">Ambiente e Saúde</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              Projetos de enfermagem voltados ao cuidado com idosos, primeiros socorros práticos e salas de dramatizações sensitivas integradas.
+            </p>
+            <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+              Laboratório de Enfermagem
+            </div>
+          </div>
+
+          <!-- Stand 3: Administração e Marketing -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <span class="p-3 inline-block bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-xl mb-6">
+              <i class="fas fa-chart-line text-2xl"></i>
+            </span>
+            <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-3">Gestão e Negócios</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              Estratégias de marketing de grandes marcas, bazar comunitário interativo e organização de assessoria jurídica simulada.
+            </p>
+            <div class="text-xs font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+              Stands de Gestão
+            </div>
+          </div>
+
+          <!-- Stand 4: Segurança do Trabalho -->
+          <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-200 dark:border-slate-800 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+            <span class="p-3 inline-block bg-red-500/10 text-red-600 dark:text-red-400 rounded-xl mb-6">
+              <i class="fas fa-shield-halved text-2xl"></i>
+            </span>
+            <h3 class="font-display font-bold text-lg text-gray-900 dark:text-white mb-3">Segurança do Trabalho</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-4">
+              Simulações de segurança corporativa, show de física e testes preventivos voltados para a conscientização de riscos operacionais.
+            </p>
+            <div class="text-xs font-semibold text-red-600 dark:text-red-400 uppercase tracking-wider">
+              Área Externa &amp; Auditório
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção de Integração: Exposição Virtual INFOTEC -->
+    <section id="infotec" class="py-24 bg-white dark:bg-slate-900 transition-all overflow-hidden relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+          
+          <!-- Lado Esquerdo: Info da INFOTEC -->
+          <div class="mb-12 lg:mb-0">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-brand-cyan/30 bg-brand-cyan/10 text-brand-cyan font-semibold text-xs tracking-wider mb-6">
+              INFOTEC VIRTUAL
+            </div>
+            
+            <img src="assets/infotec.svg" alt="Logo INFOTEC" class="h-10 w-auto mb-6" onerror="this.style.display='none';">
+
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-gray-900 dark:text-white mb-6">
+              Visite a Nossa Galeria de Projetos Digitais
+            </h2>
+
+            <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+              Desenvolvida pelos alunos do curso técnico integrado em <span class="font-semibold text-brand-600 dark:text-brand-cyan">Informática para Internet</span>, a INFOTEC é a plataforma onde você pode jogar os games criados pelo 1º ano, realizar testes comportamentais e vocacionais interativos e ver o que há de mais moderno em design de interface feito por alunos.
+            </p>
+
+            <a href="https://fetecdarcy.github.io/infotec2024/" target="_blank" class="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-cyan hover:opacity-95 rounded-xl shadow-lg hover:shadow-glow-cyan transition-all duration-300">
+              <i class="fas fa-circle-play mr-2.5"></i>
+              Explorar Projetos Virtuais
+            </a>
+          </div>
+
+          <!-- Lado Direito: Preview de Telas ou Mockup do Site -->
+          <div class="relative">
+            <div class="bg-slate-950 rounded-2xl border border-slate-800 p-2 shadow-2xl overflow-hidden relative">
+              <div class="bg-slate-900 rounded-xl overflow-hidden aspect-video relative flex items-center justify-center">
+                <img src="./assets/scratch.jpg" alt="Scratch Projetos" class="absolute inset-0 w-full h-full object-cover opacity-40" onerror="this.onerror=null; this.src='https://placehold.co/800x450/0f172a/06b6d4?text=Infotec+Virtual+Preview';">
+                <div class="relative z-10 text-center p-6">
+                  <span class="p-4 inline-block bg-brand-cyan/20 text-brand-cyan rounded-full mb-4 animate-bounce">
+                    <i class="fas fa-gamepad text-3xl"></i>
+                  </span>
+                  <h4 class="font-display font-bold text-xl text-white">Jogos &amp; Aplicações Online</h4>
+                  <p class="text-sm text-slate-400 mt-2">Feito por alunos de tecnologia da Etec.</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decoração Visual -->
+            <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-brand-cyan/20 rounded-full blur-2xl pointer-events-none"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé e Contatos -->
+  <footer class="bg-slate-900 text-white pt-16 pb-12 border-t border-slate-850 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+        
+        <!-- Coluna 1: Logos e Resumo -->
+        <div class="md:col-span-5 flex flex-col items-start">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/infotec.svg" alt="logo Infotec" class="h-8 w-auto grayscale opacity-80" onerror="this.style.display='none';">
+            <span class="font-display font-bold text-lg tracking-widest text-brand-cyan">FETEC 2026</span>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+            Feira de Tecnologia e Ciências da Etec Darcy Pereira de Moraes. Desenvolvendo inovação, integrando conhecimento e gerando futuros brilhantes.
+          </p>
+          <p class="text-slate-500 text-xs">
+            &copy; 2026 Etec Darcy Pereira de Moraes. Todos os direitos reservados.
+          </p>
+        </div>
+
+        <!-- Coluna 2: Atalhos -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-semibold text-brand-cyan mb-4">Links Úteis</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre</a></li>
+            <li><a href="#mapa" class="hover:text-white transition-colors">Mapa do Evento</a></li>
+            <li><a href="#cursos" class="hover:text-white transition-colors">Cursos e Stands</a></li>
+            <li><a href="#infotec" class="hover:text-white transition-colors">Exposição Virtual</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Redes Sociais e Unidade -->
+        <div class="md:col-span-4 flex flex-col items-start md:items-end">
+          <h4 class="font-display font-semibold text-brand-cyan mb-4">Siga-nos nas Redes</h4>
+          <div class="flex space-x-4 mb-6">
+            <a href="https://www.facebook.com/etec.darcy.pereira.de.moraes.2026" target="_blank" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-brand-600 flex items-center justify-center text-slate-300 hover:text-white transition-all transform hover:-translate-y-1" aria-label="Facebook">
+              <i class="fab fa-facebook-f text-lg"></i>
+            </a>
+            <a href="https://www.instagram.com/etecdarcypereira?igsh=MWdubDEwOGNnMWJpcw==" target="_blank" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-pink-600 flex items-center justify-center text-slate-300 hover:text-white transition-all transform hover:-translate-y-1" aria-label="Instagram">
+              <i class="fab fa-instagram text-lg"></i>
+            </a>
+          </div>
+          <p class="text-slate-500 text-xs text-left md:text-right">
+            Av. Moisés Nalesso, 2.888 – Chapadinha<br>
+            Itapetininga / SP - CEP: 18206-650
+          </p>
+        </div>
+
+      </div>
+
+      <div class="text-center text-xs text-slate-600 border-t border-slate-800 pt-8">
+        Desenvolvido pelos alunos do curso de Informática para Internet. Etec Darcy Pereira de Moraes.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Integrado -->
+  <script>
+    // --- Lógica do Menu Mobile ---
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = menuToggle.querySelector('i');
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+      } else {
+        menuIcon.classList.remove('fa-bars');
+        menuIcon.classList.add('fa-times');
+      }
+    });
+
+    // Fechar menu mobile ao clicar em qualquer link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('fa-times');
+        menuIcon.classList.add('fa-bars');
+      });
+    });
+
+    // --- Lógica do Tema (Dark Mode / Light Mode) ---
+    const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
+    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+
+    function applyInitialTheme() {
+      // Padrão claro (Light Mode) como principal
+      if (!localStorage.getItem('color-theme')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else if (localStorage.getItem('color-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
+
+    function toggleTheme() {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('color-theme', 'light');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('color-theme', 'dark');
+      }
+    }
+
+    // Inicializar o tema padrão
+    applyInitialTheme();
+
+    themeToggleDesktop.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+  </script>
+</body>
+</html>
